@@ -1,0 +1,4 @@
+Scenario,Velocity points per week,Backlog points,Forecast weeks,Assumption
+Best case,8,24,3,Stable capacity and few blockers
+Likely,6,24,4,Normal review and testing
+Worst case,4,24,6,Blockers rework or reduced capacity

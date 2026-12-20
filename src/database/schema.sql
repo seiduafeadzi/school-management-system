@@ -1,0 +1,4 @@
+-- Example relational schema for a future backend (PostgreSQL-style).
+CREATE TABLE students(id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_code VARCHAR(30) UNIQUE NOT NULL, full_name VARCHAR(150) NOT NULL, class_name VARCHAR(80) NOT NULL, guardian_contact VARCHAR(40));
+CREATE TABLE attendance(id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_id BIGINT NOT NULL REFERENCES students(id), attendance_date DATE NOT NULL, status VARCHAR(10) NOT NULL CHECK(status IN ('PRESENT','ABSENT','LATE')), UNIQUE(student_id,attendance_date));
+CREATE TABLE assessments(id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_id BIGINT NOT NULL REFERENCES students(id), subject VARCHAR(100) NOT NULL, assessment_name VARCHAR(120) NOT NULL, score NUMERIC(7,2) NOT NULL CHECK(score>=0), maximum_score NUMERIC(7,2) NOT NULL CHECK(maximum_score>0 AND score<=maximum_score));
